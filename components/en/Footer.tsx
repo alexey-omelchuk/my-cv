@@ -3,13 +3,14 @@ import React from 'react'
 import { MagicButton } from '../MagicButton'
 import { SocialMagicIcon } from '../ui/SocialMagicIcon'
 import { FaLinkedin, FaLocationArrow } from 'react-icons/fa'
-import { Github, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
+import { FaGithub } from 'react-icons/fa'
 import { motion } from "framer-motion"
 
 function Footer() {
   const socials = [
     { id: 1, icon: <FaLinkedin className="h-5 w-5" />, link: "https://www.linkedin.com/in/alexey-omelchuk/" },
-    { id: 2, icon: <Github className="h-5 w-5" />, link: "https://github.com/alexey-omelchuk" },
+    { id: 2, icon: <FaGithub className="h-5 w-5" />, link: "https://github.com/alexey-omelchuk" },
     { id: 3, icon: <Mail className="h-5 w-5" />, link: "mailto:alexeyeuk@gmail.com" },
   ];
 

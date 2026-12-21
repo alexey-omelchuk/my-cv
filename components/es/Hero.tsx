@@ -3,7 +3,8 @@ import React from 'react'
 import { Spotlight } from '@/lib/Spotlight'
 import { Text2GenerateEffect } from '../ui/text2-generate-effect'
 import { FaBriefcase, FaFilePdf, FaLinkedin, FaUser, FaUserAstronaut } from 'react-icons/fa'
-import { Github, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
+import { FaGithub } from 'react-icons/fa'
 import { MagicButton } from '../MagicButton'
 import { SocialMagicIcon } from '../ui/SocialMagicIcon'
 import { StaggerWrapper } from '../ui/StaggerWrapper'
@@ -20,7 +21,7 @@ export const Hero = () => {
 
     const socials = [
         { id: 1, icon: <FaLinkedin className="h-5 w-5" />, link: "https://www.linkedin.com/in/alexey-omelchuk/" },
-        { id: 2, icon: <Github className="h-5 w-5" />, link: "https://github.com/alexey-omelchuk" },
+        { id: 2, icon: <FaGithub className="h-5 w-5" />, link: "https://github.com/alexey-omelchuk" },
         { id: 3, icon: <Mail className="h-5 w-5" />, link: "mailto:alexeyeuk@gmail.com" },
     ];
 

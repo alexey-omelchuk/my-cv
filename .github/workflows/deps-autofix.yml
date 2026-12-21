@@ -1,12 +1,15 @@
-# Keeps dependencies free of known vulnerabilities, automatically.
-# Every Monday (and on demand): npm audit fix -> if anything is left, npm audit fix --force
-# -> build must pass -> commit and push to the default branch (the hosting redeploys).
-# If the build fails after the fix, nothing is pushed and the run fails (GitHub emails you).
-name: Dependencies auto-fix
+# Keeps every package up to date and with 0 known vulnerabilities, automatically, every day.
+#   1. Try the newest version of every package (major versions included).
+#   2. npm audit fix, and npm audit fix --force if anything is still vulnerable.
+#   3. The site must still build. If the newest versions break the build, fall back to
+#      safe updates (minor/patch) + audit fix, and build again.
+#   4. Commit and push to the default branch. Coolify redeploys on push.
+#   5. If any vulnerability is still left (no fix exists yet), the run fails and GitHub emails you.
+name: Dependencies auto-update
 
 on:
   schedule:
-    - cron: "17 5 * * 1"
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  autofix:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -27,50 +30,44 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install
-        run: npm ci
-
-      - name: Update within allowed ranges
-        run: npm update
-
-      - name: npm audit fix
-        run: npm audit fix || true
-
-      - name: npm audit fix --force (only if something is still vulnerable)
+      - name: Install current versions
         run: |
-          if ! npm audit --audit-level=low; then
-            npm audit fix --force || true
-          fi
+          npm ci
+          cp package.json /tmp/package.json.bak
+          cp package-lock.json /tmp/package-lock.json.bak
 
-      - name: Report remaining vulnerabilities
-        run: npm audit || true
+      - name: Try newest versions of everything (majors included)
+        id: latest
+        run: |
+          set +e
+          npx --yes npm-check-updates@latest -u && npm install --no-fund \
+            && npm audit fix --no-fund
+          if ! npm audit --audit-level=low; then npm audit fix --force --no-fund; fi
+          if npm run build; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
 
-      - name: Build must still pass
-        run: npm run build
+      - name: Fallback - safe updates only (minor/patch) if newest versions broke the build
+        if: steps.latest.outputs.ok != 'true'
+        run: |
+          echo "Newest versions break the build: using safe updates instead."
+          cp /tmp/package.json.bak package.json
+          cp /tmp/package-lock.json.bak package-lock.json
+          npm ci
+          npm update --no-fund
+          npm audit fix --no-fund || true
+          if ! npm audit --audit-level=low; then npm audit fix --force --no-fund || true; fi
+          npm run build
 
       - name: Commit and push
-        id: push
         run: |
           if git diff --quiet -- package.json package-lock.json; then
-            echo "Nothing to update."
+            echo "Everything is already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json
-          git commit -m "chore(deps): automatic npm audit fix"
+          git commit -m "chore(deps): automatic update and npm audit fix"
           git push
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
 
-      # A push made by this workflow does not start other workflows, so deploy from here.
-      - name: Trigger Coolify deployment
-        if: steps.push.outputs.pushed == 'true'
-        env:
-          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
-          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-        run: |
-          if [ -z "$COOLIFY_WEBHOOK" ] || [ -z "$COOLIFY_TOKEN" ]; then
-            echo "Coolify secrets not set: skipping deploy."; exit 0
-          fi
-          curl --fail --silent --show-error --request GET "$COOLIFY_WEBHOOK" \
-            --header "Authorization: Bearer $COOLIFY_TOKEN" --header "Accept: application/json"
+      - name: There must be 0 vulnerabilities
+        run: npm audit --audit-level=low

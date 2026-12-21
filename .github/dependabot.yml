@@ -1,19 +1,7 @@
-# Weekly update PRs. Minor and patch updates come grouped in ONE pull request.
-# Major versions (breaking changes) are skipped here; security fixes still arrive
-# through Dependabot security updates and the weekly deps-autofix workflow.
+# npm packages are updated every day by .github/workflows/deps-autofix.yml.
+# Dependabot only keeps the GitHub Actions used by the workflows up to date.
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: "/"
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 3
-    groups:
-      minor-and-patch:
-        update-types: ["minor", "patch"]
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
