@@ -11,7 +11,7 @@ const ScrollIndicator = () => {
   };
 
   return (
-    <div className="absolute bottom-8 sm:bottom-12 left-1/2 transform -translate-x-1/2 text-center z-20">
+    <div className="flex justify-center text-center z-20">
       
       
       {/* 1. Eliminamos el cierre </MagicButton>

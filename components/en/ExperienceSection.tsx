@@ -63,6 +63,8 @@ const jobs: Job[] = [
   {
     role: "Co-Founder",
     company: "CalexIA",
+    logo: "/logos/calexia.webp",
+    logoBg: "bg-gradient-to-br from-[#0a0f2c] to-[#1c0f3a]",
     type: "Self-employed",
     dates: "Jan 2025 – Present",
     location: "Spain · Remote",
@@ -115,7 +117,7 @@ export const ExperienceSection = () => {
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 border-b border-white/5 pb-8">
                 <div className="flex items-start gap-5">
                   {job.logo ? (
-                    <div className={`h-16 w-16 md:h-20 md:w-20 shrink-0 rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center ${job.logoBg ?? "bg-white"} ${job.logoBg === "bg-white" ? "p-2" : ""}`}>
+                    <div className={`h-16 w-16 md:h-20 md:w-20 shrink-0 rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center ${job.logoBg ?? "bg-white"} ${job.logoBg === "bg-transparent" ? "" : "p-2"}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={job.logo} alt={`${job.company} logo`} className="max-h-full max-w-full object-contain" loading="lazy" />
                     </div>

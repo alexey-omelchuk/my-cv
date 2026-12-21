@@ -29,7 +29,7 @@ export const Hero = () => {
     const redGradient = "bg-[conic-gradient(from_90deg_at_50%_50%,#FF0000_0%,#7F0000_50%,#FF0000_100%)]";
 
     return (
-        <div className="min-h-screen w-full flex flex-col items-center justify-center relative overflow-hidden bg-transparent py-10">
+        <div className="min-h-[100svh] w-full flex flex-col items-center relative overflow-hidden bg-transparent pt-24 pb-6 md:pt-28 md:pb-8 [@media(min-width:768px)_and_(max-height:760px)]:pt-20">
             <Spotlight className="-top-40 left-0 md:left-60 h-screen w-[80vw]" fill="cyan" />
 
             {/* Language selector */}
@@ -52,15 +52,15 @@ export const Hero = () => {
                 </StaggerWrapper>
             </div>
 
-            <div className="-mt-24 md:mt-0 w-full relative z-10 flex flex-col items-center justify-center text-center px-4 md:px-6">
+            <div className="flex-1 w-full relative z-10 flex flex-col items-center justify-center text-center px-4 md:px-6">
                 <div className="flex flex-col gap-y-1 md:gap-y-3">
                     <Text2GenerateEffect
                         words="Hola, Soy"
-                        className="text-5xl md:text-7xl lg:text-[8rem] font-bold text-white font-[family-name:var(--font-syne)] uppercase tracking-tighter"
+                        className="text-5xl md:text-7xl lg:text-[8rem] [@media(min-width:768px)_and_(max-height:760px)]:text-7xl font-bold text-white font-[family-name:var(--font-syne)] uppercase tracking-tighter"
                     />
                     <Text2GenerateEffect
                         words="ALEXEY OMELCHUK"
-                        className="text-5xl md:text-7xl lg:text-[8rem] font-bold font-[family-name:var(--font-syne)] uppercase tracking-tighter text-glow pb-2"
+                        className="text-5xl md:text-7xl lg:text-[8rem] [@media(min-width:768px)_and_(max-height:760px)]:text-7xl font-bold font-[family-name:var(--font-syne)] uppercase tracking-tighter text-glow pb-2"
                         wordClassName="bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 bg-clip-text text-transparent pb-2"
                     />
 
@@ -82,7 +82,7 @@ export const Hero = () => {
 
                             icon={<FaUserAstronaut className="mr-1 text-white text-xl" />}
                             gradientColor={purpleGradient}
-                            otherClasses="!w-full px-7 text-sm"
+                            otherClasses="!w-full px-3 md:px-7 text-sm whitespace-nowrap"
                         />
 
 
@@ -92,7 +92,7 @@ export const Hero = () => {
                                 text="Descargar CV"
                                 icon2={<FaFilePdf className="ml-4 text-white opacity-80 text-xl" />}
                                 gradientColor={redGradient}
-                                otherClasses="!w-full px-5 text-sm"
+                                otherClasses="!w-full px-3 md:px-5 text-sm whitespace-nowrap"
                             />
 
                         </a>
@@ -100,20 +100,9 @@ export const Hero = () => {
                     </div>
                 </StaggerWrapper>
             </div>
-            {/* <div className='absolute bottom-20 md:bottom-24 left-1/2 -translate-x-1/2 md:animate-bounce'><ScrollIndicator /></div> */}
+            {/* Scroll arrow: in the normal flow, always below the buttons and at the bottom of the screen */}
             <StaggerWrapper delay={2.3}>
-                <div
-                    className="
-      animate-item
-      opacity-0
-      md:filter md:blur-[8px]
-      translate-y-1 md:translate-y-4
-      absolute
-      bottom-20 md:bottom-12
-      left-1/2
-      -translate-x-1/2
-    "
-                >
+                <div className="animate-item opacity-0 md:filter md:blur-[8px] translate-y-1 md:translate-y-4 relative z-10 mt-10 shrink-0">
                     <ScrollIndicator />
                 </div>
             </StaggerWrapper>
