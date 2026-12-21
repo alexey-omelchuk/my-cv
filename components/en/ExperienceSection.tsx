@@ -34,7 +34,7 @@ const jobs: Job[] = [
       "Code execution sandbox: one isolated Docker container per chat where the LLM runs Python and produces charts and reports (no network, read-only, CPU/RAM quotas). About 100 MB per session; 40 concurrent chats on 2 vCPU / 8 GB.",
       "Secure browser agent: a Chromium per session behind an anti-SSRF egress proxy, live view in the chat, web search, human approval of sensitive actions, malware scanning and audit log. 16/16 acceptance tests.",
       "Interactive artifacts: React dashboards compiled and run in the user's browser inside an isolated iframe, with zero load on the server; shared state, login, per-user CRUD and sharing.",
-      "Multi-agent assistants (LangChain, LangGraph, Deep Agents, Pydantic AI) with RAG on ChromaDB over ERP data and APIs, on Azure OpenAI.",
+      "Multi-agent assistants (LangChain, LangGraph, Deep Agents, Pydantic AI) with RAG on ChromaDB over ERP data and APIs, on Azure OpenAI; agent skills stored in the database and managed from the chat.",
       "Manufacturing client: agent that turns lab Excel files into its official technical datasheet PDF.",
       "Capacity, RAM and token-cost measurements and a multi-tenant rollout proposal for VEKAI (gVisor or Azure Container Apps); LiteLLM cost limits.",
     ],
