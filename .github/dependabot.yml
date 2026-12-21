@@ -1,11 +1,23 @@
+# Weekly update PRs. Minor and patch updates come grouped in ONE pull request.
+# Major versions (breaking changes) are skipped here; security fixes still arrive
+# through Dependabot security updates and the weekly deps-autofix workflow.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: "/"
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
