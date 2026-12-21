@@ -32,7 +32,7 @@ const jobs: Job[] = [
       "Equipo de VEKAI, la plataforma de IA privada y segura para empresas de Nunsys Group. Desarrollo agentes de IA seguros para VEKAI y proyectos de clientes, de la especificación al despliegue, pruebas, mediciones y demos.",
     points: [
       "Sandbox de ejecución de código: un contenedor Docker aislado por chat donde el LLM ejecuta Python y genera gráficos e informes (sin red, solo lectura, cuotas de CPU/RAM). Unos 100 MB por sesión; 40 chats a la vez en 2 vCPU / 8 GB.",
-      "Agente de navegación seguro: un Chromium por sesión tras un proxy anti-SSRF, vista en directo en el chat, búsqueda web, aprobación humana de acciones sensibles, antivirus y auditoría. 16/16 pruebas de aceptación.",
+      "Agente de navegación seguro: un Chromium por sesión tras un proxy anti-SSRF, vista en directo en el chat, búsqueda web, aprobación humana de acciones sensibles, antivirus y auditoría.",
       "Artefactos interactivos: dashboards React compilados y ejecutados en el navegador del usuario dentro de un iframe aislado, sin carga en el servidor; estado compartido, login, CRUD por usuario y compartir.",
       "Asistentes multiagente (LangChain, LangGraph, Deep Agents, Pydantic AI) con RAG sobre ChromaDB, datos de ERP y APIs, en Azure OpenAI; skills del agente guardadas en base de datos y gestionadas desde el chat.",
       "Cliente industrial: agente que convierte Excel de laboratorio en su ficha técnica oficial en PDF.",
