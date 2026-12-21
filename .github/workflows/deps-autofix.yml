@@ -1,5 +1,5 @@
 # Keeps every package up to date and with 0 known vulnerabilities, automatically, every day.
-#   1. Try the newest version of every package (major versions included).
+#   1. Try the newest version of every package (major versions included, respecting peer dependencies).
 #   2. npm audit fix, and npm audit fix --force if anything is still vulnerable.
 #   3. The site must still build. If the newest versions break the build, fall back to
 #      safe updates (minor/patch) + audit fix, and build again.
@@ -40,10 +40,15 @@ jobs:
         id: latest
         run: |
           set +e
-          npx --yes npm-check-updates@latest -u && npm install --no-fund \
+          npx --yes npm-check-updates@latest -u --peer && npm install --no-fund \
             && npm audit fix --no-fund
           if ! npm audit --audit-level=low; then npm audit fix --force --no-fund; fi
-          if npm run build; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+          # The result must install cleanly (like CI and Coolify do) and build.
+          if rm -rf node_modules && npm ci --no-fund && npm run build; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Fallback - safe updates only (minor/patch) if newest versions broke the build
         if: steps.latest.outputs.ok != 'true'
@@ -55,7 +60,7 @@ jobs:
           npm update --no-fund
           npm audit fix --no-fund || true
           if ! npm audit --audit-level=low; then npm audit fix --force --no-fund || true; fi
-          npm run build
+          rm -rf node_modules && npm ci --no-fund && npm run build
 
       - name: Commit and push
         run: |
