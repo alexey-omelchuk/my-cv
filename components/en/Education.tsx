@@ -7,7 +7,7 @@ import { EncryptedText } from "../ui/encrypted-text";
 export const EducationSection = () => {
   const hardSkills = [
     "Full-stack Development (Next.js)", 
-    "Offensive Hacking (eCPPTv3, eJPTv2)", 
+    "Offensive Hacking (eCPPTv3)", 
     "AI Agents (LangChain, LangGraph, RAG)", 
     "Infrastructure (Docker, Linux, Azure, GCP)", 
     "Python & Bash Scripting", 

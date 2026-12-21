@@ -30,7 +30,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Alexey Omelchuk – CV",
-  description: "Alexey Omelchuk: AI Engineer (secure AI agents) and offensive security (eCPPTv3, eJPTv2).",
+  description: "Alexey Omelchuk: AI Engineer (secure AI agents) and offensive security (eCPPTv3).",
 };
 
 export default function RootLayout({

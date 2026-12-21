@@ -8,7 +8,7 @@ export const EducationSection = () => {
     "IA, LLMs y Agentes (LangChain, LangGraph, RAG, n8n)", 
     "Contenedores y Cloud (Docker, Linux/WSL, Azure, GCP)",
     "APIs e Integraciones (Postman, BurpSuite)",
-    "Ciberseguridad Ofensiva (eCPPTv3, eJPTv2)",
+    "Ciberseguridad Ofensiva (eCPPTv3)",
     "Desarrollo Full-stack",
     "Bases de Datos y SQL"
   ];

@@ -29,7 +29,7 @@ export const Hero = () => {
     const redGradient = "bg-[conic-gradient(from_90deg_at_50%_50%,#FF0000_0%,#7F0000_50%,#FF0000_100%)]";
 
     return (
-        <div className="min-h-[100svh] w-full flex flex-col items-center relative overflow-hidden bg-transparent pt-24 pb-6 md:pt-28 md:pb-8 [@media(min-width:768px)_and_(max-height:760px)]:pt-20">
+        <div className="min-h-[100svh] w-full flex flex-col items-center relative overflow-hidden bg-transparent pt-24 pb-6 md:pt-28 md:pb-8">
             <Spotlight className="-top-40 left-0 md:left-60 h-screen w-[80vw]" fill="cyan" />
 
             {/* Language selector */}
@@ -56,18 +56,18 @@ export const Hero = () => {
                 <div className="flex flex-col gap-y-1 md:gap-y-3">
                     <Text2GenerateEffect
                         words="Hola, Soy"
-                        className="text-5xl md:text-7xl lg:text-[8rem] [@media(min-width:768px)_and_(max-height:760px)]:text-7xl font-bold text-white font-[family-name:var(--font-syne)] uppercase tracking-tighter"
+                        className="text-5xl md:text-7xl lg:text-[8rem] font-bold text-white font-[family-name:var(--font-syne)] uppercase tracking-tighter"
                     />
                     <Text2GenerateEffect
                         words="ALEXEY OMELCHUK"
-                        className="text-5xl md:text-7xl lg:text-[8rem] [@media(min-width:768px)_and_(max-height:760px)]:text-7xl font-bold font-[family-name:var(--font-syne)] uppercase tracking-tighter text-glow pb-2"
-                        wordClassName="bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 bg-clip-text text-transparent pb-2"
+                        className="text-5xl md:text-7xl lg:text-[8rem] font-bold font-[family-name:var(--font-syne)] uppercase tracking-tighter text-glow pb-2"
+                        wordClassName="bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 bg-clip-text text-transparent pb-2 pr-[0.1em]"
                     />
 
                     <StaggerWrapper delay={1.5}>
                         <div className="animate-item opacity-0 md:filter md:blur-[10px] translate-y-2 md:translate-y-4 mt-1">
                             <b><p className="text-white/90 uppercase tracking-[0.4em] text-[9px] md:text-sm italic">
-                                AI Engineer / Seguridad Ofensiva (eCPPTv3, eJPTv2)
+                                AI Engineer / Seguridad Ofensiva (eCPPTv3)
                             </p></b>
                         </div>
                     </StaggerWrapper>
