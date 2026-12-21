@@ -49,6 +49,7 @@ jobs:
         run: npm run build
 
       - name: Commit and push
+        id: push
         run: |
           if git diff --quiet -- package.json package-lock.json; then
             echo "Nothing to update."
@@ -59,3 +60,17 @@ jobs:
           git add package.json package-lock.json
           git commit -m "chore(deps): automatic npm audit fix"
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made by this workflow does not start other workflows, so deploy from here.
+      - name: Trigger Coolify deployment
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          if [ -z "$COOLIFY_WEBHOOK" ] || [ -z "$COOLIFY_TOKEN" ]; then
+            echo "Coolify secrets not set: skipping deploy."; exit 0
+          fi
+          curl --fail --silent --show-error --request GET "$COOLIFY_WEBHOOK" \
+            --header "Authorization: Bearer $COOLIFY_TOKEN" --header "Accept: application/json"
