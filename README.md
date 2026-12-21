@@ -1,37 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Alexey Omelchuk – CV website
 
-## Getting Started
+Personal CV website (Next.js 16, Tailwind, Framer Motion), bilingual: `/es` and `/en`.
 
-First, run the development server:
+The same code is deployed twice:
+
+| Site | Repo | Default language (`site.config.ts`) |
+|---|---|---|
+| https://cv-alexey-es.calexia.es | `alexey-omelchuk/cv-alexey-es` | `es` |
+| https://cv-alexey.calexia.es | `alexey-omelchuk/my-cv` | `en` |
+
+- Texts per language: `components/es/*` and `components/en/*`.
+- Page layout and section order: `components/HomePage.tsx`.
+- Language selector: `components/LanguageSwitcher.tsx`.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev   # http://localhost:3000 -> redirects to /es or /en
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Security and dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# cv-alexey-es
+- Security headers (CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy) in `next.config.ts`.
+- `.github/workflows/ci.yml`: install, `npm audit --audit-level=high` and build on every push.
+- `.github/workflows/deps-autofix.yml`: every Monday runs `npm audit fix` (and `--force` if needed), checks the build and pushes the fix.
+- `.github/dependabot.yml`: weekly update PRs for npm packages and GitHub Actions.

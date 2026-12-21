@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { NextIntlClientProvider } from "next-intl"; 
+import { ThemeProvider } from "@/components/theme-provider"
+import { siteConfig } from "@/site.config"
 
 import { Plus_Jakarta_Sans, Inter } from 'next/font/google'
 
 export const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-plus-jakarta',
+  variable: '--font-plus-jakarta', // Variable CSS para Tailwind
   display: 'swap',
 })
 
@@ -29,34 +29,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Alexey's CV",
-  description: "Website CV of Alexey",
+  title: "Alexey Omelchuk – CV",
+  description: "Alexey Omelchuk: AI Engineer (secure AI agents) and offensive security (eCPPTv3, eJPTv2).",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
-  params,
 }: Readonly<{
   children: React.ReactNode;
-  params?: Promise<{ locale?: string }>;
 }>) {
-  const resolvedParams = params ? await params : {};
-  const locale = resolvedParams.locale || "en";
-
-  let messages;
-  try {
-    messages = (await import(`../locales/${locale}.json`)).default;
-  } catch {
-    messages = (await import(`../locales/en.json`)).default;
-  }
-
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={siteConfig.defaultLocale} suppressHydrationWarning>
       <body
-        className={`${plusJakartaSans.variable} ${inter.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${plusJakartaSans.variable} ${inter.variable}${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider
+        <ThemeProvider
             attribute="class"
             defaultTheme="dark"
             enableSystem
@@ -64,7 +51,6 @@ export default async function RootLayout({
           >
             {children}
           </ThemeProvider>
-        </NextIntlClientProvider>
       </body>
     </html>
   );

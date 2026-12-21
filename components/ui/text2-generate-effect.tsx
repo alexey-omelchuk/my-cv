@@ -6,11 +6,13 @@ import { cn } from "@/lib/utils";
 export const Text2GenerateEffect = ({
   words,
   className,
+  wordClassName,
   filter = true,
   duration = 1.5,
 }: {
   words: string;
   className?: string;
+  wordClassName?: string;
   filter?: boolean;
   duration?: number;
 }) => {
@@ -38,7 +40,7 @@ export const Text2GenerateEffect = ({
           <motion.span
             key={word + idx}
             // mr-[0.3em] añade un espacio proporcional al tamaño de la letra
-            className="opacity-0 inline-block text-inherit font-bold mr-[0.3em]" 
+            className={cn("opacity-0 inline-block text-inherit font-bold mr-[0.3em]", wordClassName)} 
             style={{ filter: filter ? "blur(10px)" : "none" }}
           >
             {word}

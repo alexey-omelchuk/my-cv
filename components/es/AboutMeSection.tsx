@@ -7,24 +7,26 @@ import {
   IconPhone,
   IconMapPin,
   IconTerminal2,
-  IconBriefcase,
-  IconSparkles
+  IconSparkles,
+  IconBrain,
+  IconBrandLinkedin
 } from "@tabler/icons-react";
-import { EncryptedText } from "./ui/encrypted-text";
+import { EncryptedText } from "../ui/encrypted-text";
 
 export const AboutMeSection = () => {
   const contactInfo = [
     { icon: <IconMail className="h-5 w-5" />, label: "Email", value: "alexeyeuk@gmail.com", href: "mailto:alexeyeuk@gmail.com" },
-    { icon: <IconPhone className="h-5 w-5" />, label: "Phone", value: "+34 677 64 56 85", href: "tel:+34677645685" },
-    { icon: <IconMapPin className="h-5 w-5" />, label: "Location", value: "Valencia", href: "https://www.google.com/maps/place/Val%C3%A8ncia,+Valencia/@39.4077852,-0.3615113,12z/data=!3m1!4b1!4m6!3m5!1s0xd604f4cf0efb06f:0xb4a351011f7f1d39!8m2!3d39.4738338!4d-0.3756348!16zL20vMGgzdHY?entry=ttu&g_ep=EgoyMDI2MDIwMy4wIKXMDSoASAFQAw%3D%3D" },
+    { icon: <IconBrandLinkedin className="h-5 w-5" />, label: "LinkedIn", value: "alexey-omelchuk", href: "https://www.linkedin.com/in/alexey-omelchuk/" },
+    { icon: <IconPhone className="h-5 w-5" />, label: "Teléfono (Whatsapp)", value: "+34 677 64 56 85", href: "tel:+34677645685" },
+    { icon: <IconMapPin className="h-5 w-5" />, label: "Ubicación", value: "Valencia", href: "#" },
   ];
 
   return (
     <section id="about" className="w-full bg-transparent relative z-10 py-24">
       <div className="max-w-[98vw] mx-auto px-4">
 
-        {/* Título de la Sección */}
-        <div className="text-center mb-16">
+        {/* TÍTULO CORREGIDO PARA MÓVIL */}
+        <div className="text-center mb-16 flex flex-col items-center w-full">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -32,14 +34,22 @@ export const AboutMeSection = () => {
             transition={{ duration: 0.5 }}
           >
             <h2 className="text-4xl md:text-8xl font-bold text-white font-[family-name:var(--font-syne)] uppercase tracking-tighter leading-none">
-              THE MIX <br />
+              EL MIX <br />
               <span className="bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 bg-clip-text text-transparent text-glow font-bold">
-                THAT WORKS
+                QUE FUNCIONA
               </span>
             </h2>
-            <p className="text-white/90 mt-6 uppercase tracking-[0.3em] text-[10px] italic">
-              <b><EncryptedText text="Code, Business & common sense powered by AI" /></b>
-            </p>
+
+            {/* FIX MÓVIL: Control de ancho, salto de línea y centrado */}
+            <div className="text-white/90 mt-6 uppercase tracking-normal md:tracking-[0.3em] text-[10px] md:text-[11px] italic max-w-[280px] md:max-w-none mx-auto leading-relaxed break-words whitespace-normal text-center">
+              <b>
+                <EncryptedText
+                  text="Código, Negocio y sentido común con IA"
+                  revealDelayMs={30}
+                  className="block w-full"
+                />
+              </b>
+            </div>
           </motion.div>
         </div>
 
@@ -58,29 +68,29 @@ export const AboutMeSection = () => {
                   <IconUser className="text-cyan-400 h-6 w-6" />
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight uppercase font-[family-name:var(--font-syne)]">
-                  About me
+                  Sobre&nbsp;&nbsp;&nbsp;mi&nbsp;&nbsp;&nbsp;perfil
                 </h3>
               </div>
 
-              <div className="space-y-6 text-slate-300 text-lg leading-relaxed text-justify font-light">
+              <div className="space-y-6 text-slate-300 text-lg leading-relaxed text-left md:text-justify font-light">
                 <p>
-                  I'm in my <span className="text-cyan-400 font-bold">5th year</span> of a double degree in <span className="text-white font-bold">Computer Science & Business Administration</span>. Why both? Because I refuse to be the kind of developer who writes code without understanding what it's actually for. From day one I've been clear: being a great programmer means nothing if it doesn't help the company run better or sell more.
+                  Estoy en el <span className="text-cyan-400 font-bold">5º año</span> del  <span className="text-white font-bold">Doble Grado de Ingeniería Informática y Administración y Dirección de Empresas (ADE).</span> <br></br>¿Por qué las dos? Porque me niego a ser el típico que solo sabe picar código sin entender para qué sirve lo que está haciendo. Desde el principio tengo claro que de nada sirve ser el mejor programador si no ayuda a la empresa a ser más eficiente o a vender más.
                 </p>
 
                 <p>
-                  I'm comfortable working with <span className="text-white font-medium">Java, JavaScript (Next.js/React), Python, Linux & Docker</span>. I'm also obsessed with keeping things secure, so I spend serious hours on <span className="text-violet-400 font-medium italic">ethical hacking (eCPPTv3)</span> to make sure there are no holes left behind (OWASP Top 10, you name it). By the way, this very website is built with <span className="text-white font-bold">Next.js</span>.
+                  Me muevo bien con <span className="text-white font-medium">Java, JavaScript (Next.js/React), Python, C, PHP, MySQL, Postman y APIs</span>. Todos los días uso <span className="text-white font-medium">Docker y Linux con WSL</span> para el tema de integraciones de contenedores. Además, me gusta que las cosas sean seguras, así que le he metido muchas horas al <span className="text-violet-400 font-medium italic">hacking ético </span>(actualmente he aprobado el <span className="text-violet-400 font-medium italic">eCPPTv3, utilizando Linux con herramientas de Pentesting como BurpSuite / Postman</span>). Todo esto con el objetivo de <span className="text-emerald-400 font-bold">no dejar agujeros</span> (OWASP Top 10 y demás).
                 </p>
 
                 <p>
-                  About <span className="text-emerald-400 font-bold">AI</span>: I don't see it as a toy for making summaries — I see it as a massive productivity weapon. I use it to automate the heavy lifting (from WhatsApp agents to RAG systems) so I can focus on the stuff that actually matters. For me, AI is the missing bridge that finally gets tech and business on the same page.
+                  Sobre la <span className="text-emerald-400 font-bold">IA</span>: No la veo como un juguete para solamente hacer resúmenes, sino como una herramienta de productividad bestial. Me manejo bien con <span className="text-emerald-400 font-medium">LLMs, LangChain, LangGraph y n8n</span>. Ahora mismo desarrollo <span className="text-emerald-400 font-medium">agentes de IA seguros en Nunsys</span> (ejecución de código aislada, sistemas multiagente, RAG), y en <span className="text-violet-400 font-medium">CISEC</span> hice pentests autorizados y herramientas de seguridad ofensiva. La uso para automatizar las tareas pesadas (ej: agentes WhatsApp/Telegram, chatbots, sistemas RAG...) y centrarme en lo que de verdad importa. Para mí, la IA es el puente que faltaba para que la tecnología y el negocio se entiendan de una vez por todas.
                 </p>
 
                 <p className="text-slate-400 italic text-base">
-                  You won't hear me call myself an <span className="text-emerald-400 font-bold">expert</span> in anything — in a field that moves this fast, that word expires quickly. I'd rather say I push myself every day to <span className="text-emerald-400 font-bold">learn from the best</span> and beat what I knew yesterday. The goal is simple: sharper methods, more real-world solutions.
+                  Y por último quiero recalcar que no me vas a oír decir que soy un <span className="text-emerald-400 font-bold">experto</span> en nada en un sector que cambia tanto en tan poco tiempo, esa palabra caduca rápido. Prefiero decir que me esfuerzo cada día por <span className="text-emerald-400 font-bold">aprender de los mejores</span> y superar lo que sabía ayer. Al final, el objetivo es que mi metodología sea cada vez más sólida y mis soluciones más reales.
                 </p>
 
                 <blockquote className="border-l-2 border-emerald-500/50 pl-6 py-2 italic text-emerald-400/80 text-base bg-emerald-500/5">
-                  "Less theory, more solutions that actually work in the real world. That simple."
+                  "Menos teoría y más soluciones que funcionen en el mundo real. Así de simple."
                 </blockquote>
               </div>
             </div>
@@ -97,7 +107,7 @@ export const AboutMeSection = () => {
               viewport={{ once: true }}
               className="bg-black/40 backdrop-blur-md border border-white/10 rounded-[2.5rem] p-8 shadow-xl"
             >
-              <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-6 italic opacity-50">Let's talk?</h4>
+              <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-6 italic opacity-50">¿Hablamos?</h4>
               <div className="space-y-6">
                 {contactInfo.map((info, i) => (
                   <a key={i} href={info.href} className="flex items-center gap-4 group transition-all">
@@ -124,13 +134,13 @@ export const AboutMeSection = () => {
             >
               <div className="flex items-center gap-3 mb-4 relative z-10">
                 <IconSparkles className="text-emerald-400 h-5 w-5 animate-pulse" />
-                <h4 className="text-white font-bold uppercase tracking-widest text-[10px] italic">Mindset</h4>
+                <h4 className="text-white font-bold uppercase tracking-widest text-[10px] italic">Mentalidad</h4>
               </div>
               <p className="text-slate-300 text-xs leading-relaxed italic relative z-10">
-                "I use AI to stop doing monkey work and focus on solving real problems."
+                "Uso la IA para dejar de hacer tareas de mono y centrarme en resolver problemas de verdad."
               </p>
               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                <IconBriefcase size={80} />
+                <IconBrain size={80} />
               </div>
             </motion.div>
           </div>

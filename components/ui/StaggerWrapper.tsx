@@ -16,13 +16,13 @@ export const StaggerWrapper = ({
   const [scope, animate] = useAnimate();
 
   useEffect(() => {
-    // 1. Check that the container (scope) exists
+    // 1. Verificamos que el contenedor (scope) exista
     if (!scope.current) return;
 
-    // 2. Find child elements with the .animate-item class
+    // 2. Buscamos elementos hijos con la clase .animate-item
     const elements = scope.current.querySelectorAll(".animate-item");
     
-    // 3. Only run the animation if elements are found
+    // 3. Solo ejecutamos la animación si encontramos elementos
     if (elements.length > 0) {
       animate(
         ".animate-item",
@@ -33,9 +33,9 @@ export const StaggerWrapper = ({
         },
         {
           duration: 1,
-          // 'startDelay' applies initial delay before starting the stagger
+          // 'startDelay' aplica el retraso inicial antes de empezar el 'stagger'
           delay: stagger(staggerDelay, { startDelay: delay }),
-          ease: [0.21, 0.47, 0.32, 0.98], // Elegant easing curve
+          ease: [0.21, 0.47, 0.32, 0.98], // Curva de salida elegante
         }
       );
     }

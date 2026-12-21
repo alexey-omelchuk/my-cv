@@ -20,7 +20,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #020617; /* Deep near-black blue */
+    --background: #020617; /* Un azul casi negro más profundo */
     --foreground: #f8fafc;
   }
 }
@@ -29,7 +29,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* 1. CUSTOM TEXT SELECTION */
+/* 1. SELECCIÓN DE TEXTO CUSTOM */
 ::selection {
   background: var(--purple);
   color: var(--black-100);
@@ -44,7 +44,22 @@ body {
   overflow-x: hidden;
 }
 
-/* 2. GRADIENT TEXT (So headings don't look flat) */
+/* 2. CUSTOM SCROLLBAR PREMIUM */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--black-100);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 2. TEXTO CON DEGRADADO (Para que los títulos no se vean planos) */
 .heading-gradient {
   background: linear-gradient(to bottom right, #fff 30%, rgba(255,255,255,0.5));
   -webkit-background-clip: text;
@@ -61,7 +76,7 @@ h1, h2, h3 {
 
 
 
-/* 4. MESH GRADIENT (For corners and empty sections) */
+/* 4. MESH GRADIENT (Para las esquinas o secciones vacías) */
 .mesh-glow {
   position: absolute;
   width: 600px;
@@ -72,11 +87,12 @@ h1, h2, h3 {
   z-index: -1;
 }
 
-/* 5. GLASSMORPHISM (For cards and sections) */
+/* 5. GLASSMORPISM PREMIUM (Para cartas o secciones) */
 .glass-card {
   background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   border-radius: 24px;
 }
 
@@ -92,6 +108,6 @@ h1, h2, h3 {
   }
 }
 
-/* Keep previous utility classes */
+/* Mantenemos tus utilidades anteriores... */
 .bg-black-100 { background-color: var(--black-100); }
 .bg-purple { background-color: var(--purple); }

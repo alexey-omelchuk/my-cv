@@ -2,7 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { IconLanguage, IconChevronRight, IconWorld } from "@tabler/icons-react";
-import { EncryptedText } from "./ui/encrypted-text";
+import { EncryptedText } from "../ui/encrypted-text";
 
 export const LanguagesSection = () => {
   const languages = [

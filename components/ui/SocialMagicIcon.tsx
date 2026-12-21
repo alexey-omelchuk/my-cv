@@ -13,7 +13,7 @@ export const SocialMagicIcon = ({ icon, link }: SocialMagicIconProps) => {
     <a
       href={link}
       target={isMail ? '_self' : '_blank'}
-      rel="noreferrer"
+      rel="noopener noreferrer"
       className="relative inline-flex h-10 w-10 overflow-hidden rounded-full p-[1px] focus:outline-none group transition-all hover:scale-110"
     >
       {/* El borde animado con tu paleta Azul/Púrpura */}

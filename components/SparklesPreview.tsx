@@ -11,7 +11,7 @@ export function SparklesPreview() {
           background="transparent"
           minSize={0.2}
           maxSize={1}
-          particleDensity={30}
+          particleDensity={50}
           className="w-full h-full"
           particleColor="#FFFFFF"
         />

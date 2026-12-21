@@ -2,14 +2,14 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { IconSchool, IconChevronRight, IconCode, IconRocket } from "@tabler/icons-react";
-import { EncryptedText } from "./ui/encrypted-text";
+import { EncryptedText } from "../ui/encrypted-text";
 
 export const EducationSection = () => {
   const hardSkills = [
     "Full-stack Development (Next.js)", 
-    "Offensive Hacking (eCPPTv3)", 
-    "AI & Automation (n8n)", 
-    "Infrastructure (Docker/Linux)", 
+    "Offensive Hacking (eCPPTv3, eJPTv2)", 
+    "AI Agents (LangChain, LangGraph, RAG)", 
+    "Infrastructure (Docker, Linux, Azure, GCP)", 
     "Python & Bash Scripting", 
     "Business Analysis"
   ];
@@ -88,7 +88,7 @@ export const EducationSection = () => {
             </div>
 
             {/* Narrativa Personal Resaltada */}
-            <div className="text-slate-300 leading-relaxed text-lg md:text-xl space-y-6 text-justify font-light">
+            <div className="text-slate-300 leading-relaxed text-lg md:text-xl space-y-6 text-left md:text-justify font-light">
               <p>
                 I'm in my <span className="text-cyan-400 font-bold">5th year of Computer Science & Business</span>. But beyond uni, I'm the kind of person who doesn't wait to be taught. I'm <span className="text-cyan-400 font-bold">self-taught by nature</span> — if something catches my interest, I <span className="text-emerald-400 font-bold text-glow-sm">obsess over it until I own it</span>.
               </p>

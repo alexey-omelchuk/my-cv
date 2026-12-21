@@ -1,7 +1,7 @@
 "use client";
 import React from 'react'
-import { MagicButton } from './MagicButton'
-import { SocialMagicIcon } from './ui/SocialMagicIcon'
+import { MagicButton } from '../MagicButton'
+import { SocialMagicIcon } from '../ui/SocialMagicIcon'
 import { FaLinkedin, FaLocationArrow } from 'react-icons/fa'
 import { Github, Mail } from 'lucide-react'
 import { motion } from "framer-motion"

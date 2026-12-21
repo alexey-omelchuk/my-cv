@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import { MagicButton } from '@/components/MagicButton'
 import { FaLocationArrow } from 'react-icons/fa'
-import { SpotlightNew } from '@/lib/spotlight-new'
 import { StaggerWrapper } from '@/components/ui/StaggerWrapper'
+import { SpotlightNew } from '@/lib/spotlight-new'
+/* CORRECCIÓN: Importamos el componente de efecto, no el icono de Lucide */
 import { Spotlight } from '@/lib/Spotlight' 
 import { SparklesPreview } from '@/components/SparklesPreview'
 import { BackgroundBeams } from '@/components/ui/background-beams'
@@ -38,10 +39,10 @@ export default function NotFound() {
           </p>
 
           <div className="animate-item opacity-0 translate-y-1 md:translate-y-4">
-            <Link href="/en">
+            <Link href="/alexey-omelchuk">
               <MagicButton
                 icon={null} 
-                text="Return Home&nbsp;&nbsp;"
+                text="Return Home&nbsp;&nbsp;&nbsp;"
                 icon2={<FaLocationArrow className="rotate-180" />} 
               />
             </Link>

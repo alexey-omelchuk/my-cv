@@ -40,13 +40,13 @@ export const TracingBeam = ({
 
   // 3. PROGRESO SÓLIDO: useSpring para que la línea se llene suavemente
   const pathLength = useSpring(scrollYProgress, {
-    stiffness: 500,
+    stiffness: 400,
     damping: 90,
   });
 
-  // Sincronizamos los gradientes originales con el progreso real
-  const y1 = useTransform(scrollYProgress, [0, 0.8], [50, svgHeight]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [50, svgHeight - 200]);
+  // Sincronizamos los gradientes originales con el progreso real (SOLUCIÓN AL BUG DEL GRADIENTE ATRAPADO ARRIBA)
+  const y1 = useTransform(scrollYProgress, (p) => Math.max(50, p * svgHeight));
+  const y2 = useTransform(scrollYProgress, (p) => Math.max(0, p * svgHeight - 200));
 
   return (
     <motion.div
@@ -56,10 +56,12 @@ export const TracingBeam = ({
       {/* POSICIONAMIENTO MÓVIL: left-0 para no robar espacio */}
       <div className="absolute top-3 left-[-26px] md:left-2 z-20">
         <motion.div
+           // Bola superior que lo sigue
           animate={{
             boxShadow: scrollYProgress.get() > 0 ? "none" : "rgba(0, 0, 0, 0.24) 0px 3px 8px",
           }}
-          className="ml-[27px] flex h-4 w-4 items-center justify-center rounded-full border border-neutral-200 shadow-sm bg-black"
+          style={{ y: y1 }}
+          className="ml-[27px] flex h-4 w-4 items-center justify-center rounded-full border border-neutral-200 shadow-sm bg-black relative top-1"
         >
           <motion.div
             animate={{
@@ -126,7 +128,7 @@ export const TracingBeam = ({
         </svg>
       </div>
 
-      {/* MARGEN DE CONTENIDO: ml-8 en móvil para ganar ancho */}
+      {/* MARGEN DE CONTENIDO: ml-4 o ml-24 para dejar sitio al rayo */}
       <div ref={contentRef} className="ml-4 md:ml-24">
         {children}
       </div>

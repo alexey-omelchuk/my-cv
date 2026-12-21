@@ -1,0 +1,61 @@
+# Keeps dependencies free of known vulnerabilities, automatically.
+# Every Monday (and on demand): npm audit fix -> if anything is left, npm audit fix --force
+# -> build must pass -> commit and push to the default branch (the hosting redeploys).
+# If the build fails after the fix, nothing is pushed and the run fails (GitHub emails you).
+name: Dependencies auto-fix
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deps-autofix
+  cancel-in-progress: false
+
+jobs:
+  autofix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Update within allowed ranges
+        run: npm update
+
+      - name: npm audit fix
+        run: npm audit fix || true
+
+      - name: npm audit fix --force (only if something is still vulnerable)
+        run: |
+          if ! npm audit --audit-level=low; then
+            npm audit fix --force || true
+          fi
+
+      - name: Report remaining vulnerabilities
+        run: npm audit || true
+
+      - name: Build must still pass
+        run: npm run build
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet -- package.json package-lock.json; then
+            echo "Nothing to update."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "chore(deps): automatic npm audit fix"
+          git push

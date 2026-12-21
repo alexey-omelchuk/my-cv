@@ -5,7 +5,7 @@ import Image from "next/image";
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconX, IconZoomIn, IconShieldCheck, IconCertificate } from "@tabler/icons-react";
-import { EncryptedText } from "./ui/encrypted-text";
+import { EncryptedText } from "../ui/encrypted-text";
 
 interface Certificate {
   title: string;
@@ -21,56 +21,63 @@ const certificates: Certificate[] = [
     issuer: "INE Security",
     image: "/certs/ecpptv3.webp", 
     id: "168242587",
-    skills: ["Active Directory", "Pivoting", "Pentesting", "Web Hacking", "Security", "Privilege Escalation", "OWASP"],
+    skills: ["Active Directory", "Pivoting", "Pentesting", "Web Hacking", "Seguridad", "Escalada de Privilegios", "OWASP"],
   },
   {
-    title: "Full-Stack Development (Laravel & VueJS)",
+    title: "Desarrollo Full-Stack (Laravel & VueJS)",
     issuer: "Mastermind",
     image: "/certs/laravel-vue.webp",
     id: "b8d1d3c034634ca3966812b5b2917126",
-    skills: ["Laravel", "VueJS", "Full-Stack", "Architecture", "Databases", "APIs"],
+    skills: ["Laravel", "VueJS", "Full-Stack", "Arquitectura", "Bases de Datos", "APIs"],
   },
   {
-    title: "AI Agent Development",
+    title: "Desarrollo de Agentes de IA",
     issuer: "Platzi",
     image: "/certs/ai-agents.webp",
     id: "0a6a75c4-6e18-4c98-8b83-bb3eb42a1c0d",
-    skills: ["OpenAI API", "Chatbots", "NLP", "AI Integration", "Python", "Prompt Engineering", "RAG", "Automation"],
+    skills: ["OpenAI API", "Chatbots", "NLP", "IA Integración", "Python", "Prompt Engineering", "RAG", "Automatización"],
   },
   {
-    title: "Chatbot Development with OpenAI",
+    title: "Desarrollo de Chatbots con OpenAI",
     issuer: "Platzi",
     image: "/certs/develop-agents.webp",
     id: "31d2c4a7-2fec-4879-9491-f66d04812358",
-    skills: ["AI Agents", "OpenAI API", "Python", "Prompt Engineering", "LLMs", "NLP"],
+    skills: ["Agentes de IA", "OpenAI API", "Python", "Prompt Engineering", "LLMs", "NLP"],
   },
   {
-    title: "Linux: OS-Level Programming in C",
+    title: "Linux: Programación a nivel de Sistema Operativo en C",
     issuer: "Mastermind",
     image: "/certs/linux-c.webp", 
     id: "01b1170fdcfb451e9e940c55373813dd",
-    skills: ["Linux", "C Programming", "Systems", "Kernel", "Low-level", "System Calls", "Memory Management"],
+    skills: ["Linux", "Programación en C", "Sistemas", "Kernel", "Low-level", "System Calls", "Gestión de Memoria"],
   },
   {
-    title: "Wireless Network Hacking (WiFi)",
+    title: "Hacking de Redes Inalámbricas (WiFi)",
     issuer: "Mastermind",
     image: "/certs/wifi-hacking.webp", 
     id: "2a07c198cb5a4b49a646cb8268362ed2",
-    skills: ["Networking", "Cybersecurity", "WiFi Hacking", "Wireless Security", "Aircrack-ng", "WPA/WPA2"],
+    skills: ["Redes", "Ciberseguridad", "WiFi Hacking", "Wireless Security", "Aircrack-ng", "WPA/WPA2"],
   },
   {
-    title: "Professional Linux Customization from Scratch",
+    title: "Junior Penetration Tester (eJPTv2)",
+    issuer: "INE Security",
+    image: "/certs/ejptv2.webp",
+    id: "160401303",
+    skills: ["Pentesting", "Pivoting", "Seguridad de redes", "Web Hacking", "Linux", "Windows", "Metasploit"],
+  },
+  {
+    title: "Personalización Profesional de Linux desde cero",
     issuer: "Hack4u",
     image: "/certs/linux.webp",
     id: "1443-2304-4220-4857",
-    skills: ["Linux", "Bash Scripting", "Customization", "Sysadmin", "Open Source", "Dotfiles"],
+    skills: ["Linux", "Bash Scripting", "Customization", "Admin Sistemas", "Open Source", "Dotfiles"],
   },
   {
-    title: "SEO & Web Positioning",
+    title: "SEO y Posicionamiento Web",
     issuer: "Platzi",
     image: "/certs/seo.webp",
     id: "f0ea40bb-c377-430f-becc-a6368548db5c",
-    skills: ["Technical SEO", "Google Analytics", "Search Console", "On-page SEO", "Keywords" ],
+    skills: ["SEO Técnico", "Google Analytics", "Search Console", "On-page SEO", "Keywords" ],
   },
 ];
 
@@ -94,23 +101,33 @@ export const CertificatesSection = () => {
     <section id="certificates" className="py-20 relative">
       <div className="max-w-[98vw] mx-auto px-2">
         
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-8xl font-bold text-white font-[family-name:var(--font-syne)] uppercase tracking-tighter leading-none">
-            DEGREES & <br />
-            <span className="bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 bg-clip-text text-transparent text-glow">
-              CERTIFICATIONS
-            </span>
-          </h2>
-          <p className="text-white/90 mt-4 uppercase tracking-[0.3em] text-[10px] italic">
-            <b><EncryptedText text="Official certs and technical training I've earned along the way" /></b>
-          </p>
-        </motion.div>
+        {/* BLOQUE DE TÍTULO DE CERTIFICADOS CORREGIDO */}
+{/* BLOQUE DE TÍTULO DE CERTIFICADOS CORREGIDO */}
+<motion.div 
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.6 }}
+  className="text-center mb-16 flex flex-col items-center w-full px-4" // Añadido px-4 para evitar que toque los bordes
+>
+  <h2 className="text-4xl md:text-8xl font-bold text-white font-[family-name:var(--font-syne)] uppercase tracking-tighter leading-none">
+    TÍTULOS Y <br />
+    <span className="bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 bg-clip-text text-transparent text-glow font-bold">
+      CERTIFICADOS
+    </span>
+  </h2>
+
+  {/* Subtítulo: Eliminado el max-width restrictivo y mejorado el tracking responsivo */}
+  <div className="text-white/90 mt-6 uppercase tracking-normal md:tracking-[0.3em] text-[9px] md:text-[10px] italic max-w-[280px] md:max-w-none w-full mx-auto leading-relaxed break-words whitespace-normal text-center opacity-80">
+    <b className="block w-full"> {/* inline-block sustituido por block para centrado estricto */}
+      <EncryptedText 
+        text="Certificaciones oficiales que complementan mis estudios" 
+        revealDelayMs={30} 
+        className="block w-full text-center"
+      />
+    </b>
+  </div>
+</motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {certificates.map((cert, index) => (
@@ -179,7 +196,7 @@ export const CertificatesSection = () => {
                       className="w-full py-2 rounded-xl text-[12px] font-bold text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-all flex items-center justify-center gap-2"
                     >
                       <IconZoomIn className="h-4 w-4 text-cyan-400" />
-                      EXPAND
+                      AMPLIAR
                     </CardItem>
                   </div>
                 </CardBody>
